@@ -1,0 +1,64 @@
+{
+  "enable": {
+    "description": "启用插件",
+    "type": "bool",
+    "hint": "Soul Sign 插件总开关",
+    "default": true
+  },
+  "sign_settings": {
+    "description": "签名更新设置",
+    "type": "object",
+    "hint": "控制 Bot 自动更新 QQ 个性签名的行为",
+    "items": {
+      "platform_id": {
+        "description": "平台 ID",
+        "hint": "要更新签名的平台 ID，多个用逗号隔开（如「宋志豪,李四」）。和 AstrBot 平台配置里的 ID 一致",
+        "type": "string",
+        "default": ""
+      },
+      "mode": {
+        "description": "更新模式",
+        "hint": "fixed = 每天固定时间更新；free = 1-N 天随机区间，到点就更新",
+        "type": "string",
+        "default": "free"
+      },
+      "fixed_time": {
+        "description": "定时模式 - 更新时间",
+        "hint": "仅 fixed 模式生效，格式 HH:MM（如 09:00）。每天这个时间更新签名",
+        "type": "string",
+        "default": "09:00"
+      },
+      "free_interval_days": {
+        "description": "自由模式 - 更新间隔区间（天）",
+        "hint": "仅 free 模式生效，格式：最小-最大（如 1-3），实际间隔在区间内随机。单个数字也行（如 2）",
+        "type": "string",
+        "default": "1-3"
+      },
+      "timezone": {
+        "description": "时区",
+        "hint": "IANA 时区格式，如 Asia/Shanghai。留空使用系统默认",
+        "type": "string",
+        "default": "Asia/Shanghai"
+      },
+      "max_length": {
+        "description": "签名最大字数",
+        "hint": "QQ 签名有字数限制，建议不超过 50 字",
+        "type": "int",
+        "default": 50
+      },
+      "provider_id": {
+        "description": "使用的模型（可选）",
+        "hint": "用于生成签名的模型。留空则使用当前默认模型",
+        "type": "string",
+        "default": "",
+        "_special": "select_provider"
+      },
+      "prompt_override": {
+        "description": "自定义签名生成提示词（高级）",
+        "hint": "留空使用默认。支持占位符: {now} {persona} {recent_chat_summary} {max_length}",
+        "type": "text",
+        "default": ""
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+name: astrbot_plugin_soul_sign
+display_name: Soul Sign 灵魂签名
+desc: "让 Bot 像真人一样自动更新 QQ 个性签名。签名内容完全由角色人格驱动，支持定时/自由两种更新模式，每次更新只调用一次 LLM，极致省 token。"
+version: "1.1.0"
+author: "bk的殿下"
+repo: ""
+type: common
+astrbot_version: ">=4.18.0"
